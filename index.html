@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BON Jewelry | 高級貴金属・ジュエリー専門店</title>
+  <meta name="description" content="BON Jewelryの公式サイト。高級感と信頼を大切にした、貴金属・ジュエリーのラグジュアリーブランド。" />
+  <style>
+    :root{
+      --bg:#050505;
+      --bg2:#0d0d0d;
+      --gold:#d4af37;
+      --gold-soft:#f3df9b;
+      --text:#f7f3ea;
+      --muted:#d0c3a0;
+      --line:rgba(212,175,55,0.22);
+      --card:rgba(255,255,255,0.03);
+    }
+
+    *{
+      box-sizing:border-box;
+      margin:0;
+      padding:0;
+    }
+
+    body{
+      font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;
+      background:
+        radial-gradient(circle at top, rgba(212,175,55,0.12), transparent 28%),
+        linear-gradient(180deg, #050505 0%, #0b0b0b 45%, #050505 100%);
+      color:var(--text);
+      line-height:1.9;
+      letter-spacing:0.03em;
+    }
+
+    a{
+      color:inherit;
+      text-decoration:none;
+    }
+
+    .container{
+      width:min(1180px, calc(100% - 32px));
+      margin:0 auto;
+    }
+
+    header{
+      position:sticky;
+      top:0;
+      z-index:100;
+      background:rgba(5,5,5,0.82);
+      backdrop-filter:blur(12px);
+      border-bottom:1px solid var(--line);
+    }
+
+    .nav{
+      min-height:74px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+    }
+
+    .brand{
+      font-size:28px;
+      color:var(--gold-soft);
+      font-weight:700;
+      letter-spacing:0.05em;
+    }
+
+    .nav-links{
+      display:flex;
+      gap:22px;
+      font-size:14px;
+      color:#e8d8ad;
+    }
+
+    .hero{
+      position:relative;
+      min-height:92vh;
+      display:flex;
+      align-items:center;
+      overflow:hidden;
+      border-bottom:1px solid var(--line);
+    }
+
+    .hero::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.72)),
+        url("https://i.postimg.cc/FF0RM1qB/5979BC79-0059-4BC2-B117-FF56D5FBF26D.jpg") center center / cover no-repeat;
+      filter:saturate(0.95);
+    }
+
+    .hero::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:radial-gradient(circle at center, rgba(212,175,55,0.10), transparent 45%);
+      pointer-events:none;
+    }
+
+    .hero-inner{
+      position:relative;
+      z-index:2;
+      width:100%;
+      padding:90px 0;
+    }
+
+    .hero-box{
+      max-width:760px;
+    }
+
+    .eyebrow{
+      color:var(--gold-soft);
+      font-size:12px;
+      letter-spacing:0.30em;
+      text-transform:uppercase;
+      margin-bottom:18px;
+    }
+
+    h1{
+      font-size:clamp(38px, 7vw, 82px);
+      line-height:1.15;
+      margin-bottom:24px;
+      font-weight:600;
+      text-shadow:0 8px 30px rgba(0,0,0,0.45);
+    }
+
+    .lead{
+      max-width:690px;
+      color:#f0e5c7;
+      font-size:17px;
+      margin-bottom:30px;
+    }
+
+    .btns{
+      display:flex;
+      flex-wrap:wrap;
+      gap:14px;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      min-width:180px;
+      padding:14px 22px;
+      border-radius:999px;
+      border:1px solid var(--gold);
+      transition:.25s ease;
+      font-size:14px;
+      letter-spacing:0.08em;
+    }
+
+    .btn.primary{
+      background:linear-gradient(135deg, #d4af37 0%, #f5e3a2 100%);
+      color:#15120a;
+      font-weight:700;
+    }
+
+    .btn.secondary{
+      background:rgba(255,255,255,0.04);
+      color:#f0dfac;
+    }
+
+    .btn:hover{
+      transform:translateY(-2px);
+    }
+
+    section{
+      padding:88px 0;
+      border-bottom:1px solid var(--line);
+    }
+
+    .section-kicker{
+      color:var(--gold);
+      font-size:12px;
+      letter-spacing:0.25em;
+      text-transform:uppercase;
+      margin-bottom:12px;
+    }
+
+    h2{
+      font-size:clamp(28px, 5vw, 48px);
+      line-height:1.25;
+      margin-bottom:16px;
+      font-weight:600;
+    }
+
+    .section-desc{
+      color:#dccfad;
+      max-width:820px;
+      font-size:16px;
+      margin-bottom:34px;
+    }
+
+    .grid-2{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:24px;
+    }
+
+    .grid-3{
+      display:grid;
+      grid-template-columns:repeat(3, 1fr);
+      gap:22px;
+    }
+
+    .card{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:24px;
+      padding:28px;
+      box-shadow:0 18px 50px rgba(0,0,0,0.28);
+    }
+
+    .card h3{
+      font-size:24px;
+      color:#f5df9f;
+      margin-bottom:12px;
+      font-weight:600;
+    }
+
+    .card p{
+      color:#e8dcc0;
+      font-size:15px;
+    }
+
+    .center-copy{
+      text-align:center;
+      padding:34px 22px;
+      border-radius:28px;
+      border:1px solid rgba(212,175,55,0.24);
+      background:linear-gradient(135deg, rgba(212,175,55,0.11), rgba(255,255,255,0.02));
+      box-shadow:0 20px 60px rgba(0,0,0,0.30);
+    }
+
+    .center-copy strong{
+      display:block;
+      font-size:clamp(24px, 4vw, 42px);
+      color:#fff3c6;
+      margin-bottom:10px;
+      font-weight:600;
+    }
+
+    .center-copy span{
+      color:#e9d7a1;
+    }
+
+    .category{
+      min-height:210px;
+    }
+
+    .footer-cta{
+      text-align:center;
+      border-bottom:none;
+    }
+
+    .footer-box{
+      max-width:900px;
+      margin:0 auto;
+      padding:44px 24px;
+      border-radius:30px;
+      background:
+        radial-gradient(circle at top, rgba(212,175,55,0.14), transparent 40%),
+        #0b0b0b;
+      border:1px solid rgba(212,175,55,0.24);
+      box-shadow:0 20px 60px rgba(0,0,0,0.32);
+    }
+
+    .footer-box p{
+      margin-top:16px;
+      color:#e4d8bb;
+    }
+
+    footer{
+      padding:28px 0 38px;
+      border-top:1px solid var(--line);
+      background:#050505;
+      color:#bfa96f;
+      font-size:13px;
+      text-align:center;
+    }
+
+    @media (max-width: 900px){
+      .grid-2,
+      .grid-3{
+        grid-template-columns:1fr;
+      }
+
+      .nav-links{
+        display:none;
+      }
+
+      .hero{
+        min-height:auto;
+      }
+
+      .hero-inner{
+        padding:72px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">BON Jewelry</a>
+      <nav class="nav-links">
+        <a href="#brand">ブランド背景</a>
+        <a href="#value">ブランド力</a>
+        <a href="#collection">世界観</a>
+        <a href="#promise">お約束</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-box">
+          <div class="eyebrow">Luxury Jewelry & Precious Metals</div>
+          <h1>本物の輝きは、<br>静かに人を魅了する。</h1>
+          <p class="lead">
+            BON Jewelryは、貴金属とジュエリーの本質的な価値を、
+            洗練された美意識とともに届けるラグジュアリーブランドです。
+            ただ高価なだけではなく、持つ人の品格と物語を引き立てる存在でありたい。
+            そんな想いを込めて、一点一点に相応しい世界観を大切にしています。
+          </p>
+          <div class="btns">
+            <a href="#brand" class="btn primary">ブランドを見る</a>
+            <a href="#promise" class="btn secondary">BON Jewelryの価値</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="brand">
+      <div class="container">
+        <div class="section-kicker">Brand Background</div>
+        <h2>ブランドの背景</h2>
+        <p class="section-desc">
+          BON Jewelryという名には、上質なジュエリーを販売するだけではない想いが込められています。
+          貴金属やジュエリーは、人生の節目、大切な記念日、自分自身への誇りを形にする存在です。
+          だからこそBON Jewelryは、目先の華やかさではなく、長く愛される価値と信頼を大切にした高級店として、
+          静かなラグジュアリーを表現していきます。
+        </p>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>価値を見極める審美眼</h3>
+            <p>
+              金・プラチナ・ダイヤモンド・各種ジュエリーの素材価値だけでなく、
+              身につけた瞬間の気品や存在感までを大切にしています。
+              BON Jewelryが扱うのは、ただの装飾品ではなく、品格を纏うための価値です。
+            </p>
+          </div>
+          <div class="card">
+            <h3>静かな高級感</h3>
+            <p>
+              過度に飾り立てるのではなく、洗練された見せ方と余白の美しさで、
+              深い高級感を演出します。
+              一目で豪華とわかる派手さより、時間が経つほど魅力が増す上質さを大切にしています。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="value">
+      <div class="container">
+        <div class="section-kicker">Brand Value</div>
+        <h2>ブランド力を支える3つの価値</h2>
+        <p class="section-desc">
+          BON Jewelryは、見た目の高級感だけではなく、お客様から信頼されるブランドであることを重視しています。
+          その印象を支えるのは、品質・美意識・誠実さの積み重ねです。
+        </p>
+
+        <div class="grid-3">
+          <div class="card">
+            <h3>Authentic</h3>
+            <p>
+              厳選された貴金属・ジュエリーのみを扱い、
+              本物だけが持つ重みと輝きをご提案します。
+            </p>
+          </div>
+          <div class="card">
+            <h3>Elegant</h3>
+            <p>
+              ブランド全体に流れるのは、上品で静かなラグジュアリー。
+              長く愛されるための美しさを追求しています。
+            </p>
+          </div>
+          <div class="card">
+            <h3>Trustworthy</h3>
